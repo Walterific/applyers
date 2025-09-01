@@ -1,0 +1,87 @@
+<div class="header container">
+  <div class="header-container">
+    <div class="header-logo">
+      <a href=""><h1>Walter</h1></a>
+    </div>
+    <div class="header-info">
+      <p class="header-dot"></p>
+      <p>Available for <span>3 projects</span></p>
+    </div>
+    <div class="header-location">
+      <p>{{ location }}</p>
+      <p>{{ formattedTime }}</p>
+    </div>
+    <div class="header-navbar-toggle" (click)="toggleMenu()">
+      <fa-icon [icon]="isMenuOpen ? faX : faBars"></fa-icon>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar-menu" [class.active]="isMenuOpen">
+  <div class="sidebar-overlay" (click)="closeMenu()"></div>
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h2>Menu</h2>
+      <button class="close-btn" (click)="closeMenu()">
+        <fa-icon [icon]="faX"></fa-icon>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <ul class="sidebar-menu-list">
+        <li class="sidebar-menu-item">
+          <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">
+            <fa-icon [icon]="faHouse"></fa-icon>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
+          <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+            <fa-icon [icon]="faCheckDouble"></fa-icon>
+            <span>About</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
+          <a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">
+            <fa-icon [icon]="faDiagramProject"></fa-icon>
+            <span>Projects</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
+          <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+            <fa-icon [icon]="faPhone"></fa-icon>
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-social">
+      <h3>Social Networks</h3>
+      <div class="social-links">
+        <a href="#" class="social-link">
+          <fa-icon [icon]="faGithub"></fa-icon>
+          <span>GitHub</span>
+        </a>
+        <a href="#" class="social-link">
+          <fa-icon [icon]="faLinkedin"></fa-icon>
+          <span>LinkedIn</span>
+        </a>
+        <a href="#" class="social-link">
+          <fa-icon [icon]="faTwitter"></fa-icon>
+          <span>Twitter</span>
+        </a>
+        <a href="#" class="social-link">
+          <fa-icon [icon]="faInstagram"></fa-icon>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+    <div class="sidebar-theme">
+      <h3>Theme</h3>
+      <button class="sidebar-theme-btn" (click)="toggleTheme()" [title]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+        <fa-icon [icon]="isDarkMode ? faSun : faMoon"></fa-icon>
+        <span>{{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}</span>
+      </button>
+    </div>
+  </div>
+</div>

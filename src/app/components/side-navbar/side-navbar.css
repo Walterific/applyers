@@ -1,0 +1,48 @@
+.side-navbar {
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+}
+
+.side-navbar-container {
+  position: relative;
+}
+
+.side-navbar-list {
+  background-color: var(--text-color-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3rem;
+  width: 50px;
+  height: 200px;
+  gap: 2rem;
+}
+
+.side-navbar-item {
+  cursor: pointer;
+}
+
+.side-navbar-item .active-link {
+  border-radius: 50%;
+  background-color: var(--body-color-alt);
+  padding: .7rem;
+  transition: background-color .4s ease, padding .4s ease;
+}
+
+.side-navbar-item fa-icon {
+  color: var(--title-color);
+  transition: color .4s ease;
+}
+
+.side-navbar-item .active-link fa-icon {
+  color: black;
+}
+
+@media screen and (max-width: 768px) {
+  .side-navbar-list {
+    display: none;
+  }
+}
